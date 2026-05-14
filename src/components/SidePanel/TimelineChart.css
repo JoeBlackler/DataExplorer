@@ -1,0 +1,13 @@
+.timeline-chart { padding: 0 16px; }
+
+.sidepanel-section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.timeline-chart__total {
+  font-size: 0.72rem;
+  color: #475569;
+}

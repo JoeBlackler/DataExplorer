@@ -1,0 +1,185 @@
+.detail-panel {
+  width: 640px;
+  min-width: 320px;
+  max-width: 50vw;
+  background: #111827;
+  border-left: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.detail-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #1e293b;
+  gap: 12px;
+}
+
+.detail-panel__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-panel__node {
+  background: #1e293b;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.detail-panel__arrow {
+  color: #6366f1;
+  font-size: 1.1rem;
+}
+
+.detail-panel__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  flex-wrap: wrap;
+}
+
+.detail-panel__close {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.detail-panel__close:hover {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.detail-panel__body {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.detail-th {
+  padding: 8px 12px;
+  text-align: left;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #1e293b;
+  cursor: pointer;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: #111827;
+}
+
+.detail-th--active { color: #a5b4fc; }
+.detail-th:hover { color: #e2e8f0; }
+
+.detail-row {
+  cursor: pointer;
+  border-bottom: 1px solid #1e293b;
+}
+
+.detail-row:hover td { background: #1e293b44; }
+
+.detail-cell {
+  padding: 8px 12px;
+  color: #cbd5e1;
+  vertical-align: middle;
+}
+
+.detail-cell--type { width: 90px; }
+
+.detail-cell--mono {
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.detail-cell--id {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: monospace;
+  font-size: 0.78rem;
+}
+
+.expand-toggle {
+  color: #475569;
+  text-align: center;
+  font-size: 0.7rem;
+}
+
+.detail-row--expanded td {
+  background: #0f1724;
+  padding: 0;
+}
+
+.event-detail-extra {
+  padding: 12px 24px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+}
+
+.event-detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event-detail-key {
+  font-size: 0.7rem;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.event-detail-val {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  word-break: break-all;
+}
+
+/* Event type badges */
+.event-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.event-badge--call       { background: #312e81; color: #a5b4fc; }
+.event-badge--callforwarding { background: #1e1b4b; color: #818cf8; }
+.event-badge--textsms    { background: #064e3b; color: #6ee7b7; }
+.event-badge--textmms    { background: #052e16; color: #86efac; }
+.event-badge--access     { background: #422006; color: #fcd34d; }
+.event-badge--other      { background: #1e293b; color: #94a3b8; }
+.event-badge--unknown    { background: #1e293b; color: #64748b; }

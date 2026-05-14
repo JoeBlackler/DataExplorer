@@ -1,0 +1,34 @@
+.geo-map { padding: 0 16px; }
+
+.geo-map__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.geo-map__count {
+  font-size: 0.68rem;
+  color: #475569;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.geo-map__leaflet {
+  height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+
+.geo-map--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+.geo-map--empty p { margin: 0; }
