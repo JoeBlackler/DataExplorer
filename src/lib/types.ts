@@ -181,6 +181,7 @@ export interface WorkerResult {
   individualGraph: GraphData;
   groupedGraph: GraphData;
   stats: DatasetStats;
+  validation: ValidationReport;
 }
 
 // ─── Statistics types ─────────────────────────────────────────────────────────
@@ -209,6 +210,31 @@ export interface DatasetStats {
   timeline: TimelineBucket[];
   eventTypeCounts: EventTypeCount[];
   dateRange: { min: string; max: string } | null;
+}
+
+// ─── Validation types ─────────────────────────────────────────────────────────
+
+export type ValidationSeverity = 'error' | 'warning' | 'info';
+
+export interface ValidationIssue {
+  severity: ValidationSeverity;
+  /** Short machine-readable code */
+  code: string;
+  /** Human-readable description */
+  message: string;
+  /** How many instances were found (for per-record checks) */
+  count?: number;
+  /** Up to 3 example identifiers / event IDs to help the user locate the data */
+  examples?: string[];
+}
+
+export interface ValidationReport {
+  /** false = at least one error-severity issue; tool was able to recover but graph may be incomplete */
+  isValid: boolean;
+  issues: ValidationIssue[];
+  /** How many events were checked (may be a sample for large files) */
+  checkedEvents: number;
+  totalEvents: number;
 }
 
 // ─── Worker message types ─────────────────────────────────────────────────────

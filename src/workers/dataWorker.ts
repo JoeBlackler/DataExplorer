@@ -16,6 +16,7 @@ import {
   buildLocationMap,
 } from '../lib/graphBuilder';
 import { computeStats } from '../lib/statistics';
+import { validateDataset } from '../lib/validator';
 
 function post(msg: WorkerOutMessage) {
   self.postMessage(msg);
@@ -33,6 +34,9 @@ self.onmessage = async (e: MessageEvent<WorkerInMessage>) => {
     post({ type: 'progress', pct: 25, label: 'Parsing JSON…' });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const root: any = JSON.parse(text);
+
+    post({ type: 'progress', pct: 35, label: 'Validating schema…' });
+    const validation = validateDataset(root);
 
     post({ type: 'progress', pct: 45, label: 'Extracting identifiers & locations…' });
 
@@ -91,6 +95,7 @@ self.onmessage = async (e: MessageEvent<WorkerInMessage>) => {
         individualGraph,
         groupedGraph,
         stats,
+        validation,
       },
     });
   } catch (err) {

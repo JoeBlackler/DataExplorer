@@ -9,6 +9,7 @@ import DetailPanel from './components/DetailPanel/index';
 import SidePanel from './components/SidePanel/index';
 
 import DataWorker from './workers/dataWorker?worker';
+import ValidationPanel from './components/ValidationPanel/index';
 import './App.css';
 
 type AppState = 'idle' | 'loading' | 'ready' | 'error';
@@ -24,6 +25,7 @@ export default function App() {
   const [filter, setFilter] = useState('');
   const [selectedEdge, setSelectedEdge] = useState<GraphEdge | null>(null);
   const [highlightNodeId, setHighlightNodeId] = useState<string | null>(null);
+  const [validationDismissed, setValidationDismissed] = useState(false);
 
   const workerRef = useRef<Worker | null>(null);
 
@@ -34,6 +36,7 @@ export default function App() {
     setResult(null);
     setSelectedEdge(null);
     setHighlightNodeId(null);
+    setValidationDismissed(false);
 
     if (workerRef.current) workerRef.current.terminate();
 
@@ -141,6 +144,13 @@ export default function App() {
         onResetLayout={handleResetLayout}
         onNewFile={() => setAppState('idle')}
       />
+      {!validationDismissed && result.validation.issues.length > 0 && (
+        <ValidationPanel
+          report={result.validation}
+          filename={filename}
+          onDismiss={() => setValidationDismissed(true)}
+        />
+      )}
       <div className="app__body">
         <SidePanel
           stats={result.stats}
